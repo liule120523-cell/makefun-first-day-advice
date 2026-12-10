@@ -2,6 +2,8 @@
 
 import os
 
+MAX_CHARS = 140
+
 ADVICE = (
     "Before your first answer, learn three things: who it's for, "
     "what 'done' means, and how you'll know if you're wrong."
@@ -9,8 +11,8 @@ ADVICE = (
 
 
 def checked(text):
-    if not 1 <= len(text) <= 140:
-        raise ValueError("advice must be 1 to 140 characters")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(f"advice must be 1 to {MAX_CHARS} characters")
     if "\n" in text or not text.strip():
         raise ValueError("advice must be one non-empty line")
     return text
